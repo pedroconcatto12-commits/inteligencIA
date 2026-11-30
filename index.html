@@ -99,6 +99,17 @@ function ferramenta(nome){
  document.getElementById('pergunta').value=
  'Quero ajuda com: '+nome;
  document.getElementById('pergunta').focus();
+// Histórico de conversas do inteligencIA
+let historico = JSON.parse(localStorage.getItem("historicoIA") || "[]");
+
+function salvarConversa(mensagem, resposta) {
+  historico.push({
+    mensagem: mensagem,
+    resposta: resposta,
+    data: new Date().toLocaleString("pt-BR")
+  });
+
+  localStorage.setItem("historicoIA", JSON.stringify(historico));
 }
 </script>
 </body>
