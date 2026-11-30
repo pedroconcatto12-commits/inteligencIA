@@ -88,7 +88,7 @@ textarea{
  line-height:1.6;
 }
 
-.history-item{
+.history-item,.memory-item{
  background:#090909;
  border:1px solid #725522;
  border-radius:10px;
@@ -97,11 +97,12 @@ textarea{
  overflow-wrap:anywhere;
 }
 
-.history-item p{
+.history-item p,.memory-item p{
  color:#ddd;
+ white-space:pre-wrap;
 }
 
-.history-item small{
+.history-item small,.memory-item small{
  color:#aaa;
 }
 
@@ -161,6 +162,22 @@ Sua inteligência artificial. Suas ideias. Suas possibilidades.
 </section>
 
 <section class="card">
+ <h2>🧠 Memória inteligente</h2>
+ <p class="sub">
+ Salve informações que deseja manter para suas próximas conversas.
+ </p>
+
+ <textarea id="memoria"
+ placeholder="O que você gostaria que o inteligencIA lembrasse?"></textarea>
+
+ <br><br>
+
+ <button onclick="salvarMemoria()">Salvar memória</button>
+
+ <div id="listaMemoria"></div>
+</section>
+
+<section class="card">
  <h2>✦ Histórico de conversas</h2>
  <p class="sub">Suas conversas ficam salvas neste aparelho.</p>
 
@@ -180,7 +197,7 @@ inteligencIA © 2026 — Sua criatividade sem limites.
 
 <script>
 
-// Carregar histórico salvo
+// HISTÓRICO
 let historico = [];
 
 try {
@@ -192,7 +209,6 @@ try {
  historico = [];
 }
 
-// Salvar histórico
 function salvarHistorico(){
  localStorage.setItem(
   "historicoIA",
@@ -200,7 +216,94 @@ function salvarHistorico(){
  );
 }
 
-// Enviar pergunta
+// MEMÓRIA INTELIGENTE
+let memorias = [];
+
+try {
+ memorias = JSON.parse(
+  localStorage.getItem("memoriasIA") || "[]"
+ );
+ if (!Array.isArray(memorias)) memorias = [];
+} catch(e) {
+ memorias = [];
+}
+
+function salvarMemoria(){
+
+ const campo = document.getElementById("memoria");
+ const texto = campo.value.trim();
+
+ if(!texto){
+  alert("Digite uma informação para salvar!");
+  return;
+ }
+
+ memorias.unshift({
+  id: Date.now(),
+  texto: texto,
+  data: new Date().toLocaleString("pt-BR")
+ });
+
+ localStorage.setItem(
+  "memoriasIA",
+  JSON.stringify(memorias)
+ );
+
+ campo.value = "";
+ mostrarMemorias();
+
+ alert("Memória salva com sucesso!");
+}
+
+function mostrarMemorias(){
+
+ const lista = document.getElementById("listaMemoria");
+ lista.innerHTML = "";
+
+ if(memorias.length === 0){
+  lista.textContent = "Nenhuma memória salva ainda.";
+  return;
+ }
+
+ memorias.forEach(function(item){
+
+  const caixa = document.createElement("div");
+  caixa.className = "memory-item";
+
+  const texto = document.createElement("p");
+  texto.textContent = item.texto;
+
+  const data = document.createElement("small");
+  data.textContent = item.data;
+
+  const excluir = document.createElement("button");
+  excluir.textContent = "Excluir";
+  excluir.className = "danger";
+
+  excluir.onclick = function(){
+
+   memorias = memorias.filter(function(memoria){
+    return memoria.id !== item.id;
+   });
+
+   localStorage.setItem(
+    "memoriasIA",
+    JSON.stringify(memorias)
+   );
+
+   mostrarMemorias();
+  };
+
+  caixa.appendChild(texto);
+  caixa.appendChild(data);
+  caixa.appendChild(document.createElement("br"));
+  caixa.appendChild(excluir);
+
+  lista.appendChild(caixa);
+ });
+}
+
+// ENVIAR PERGUNTA
 function responder(){
 
  const pergunta = document
@@ -228,7 +331,7 @@ function responder(){
  mostrarHistorico();
 }
 
-// Ferramentas
+// FERRAMENTAS
 function ferramenta(nome){
 
  document.getElementById("pergunta").value =
@@ -237,19 +340,17 @@ function ferramenta(nome){
  document.getElementById("pergunta").focus();
 }
 
-// Nova conversa
+// NOVA CONVERSA
 function novaConversa(){
 
  document.getElementById("pergunta").value = "";
  document.getElementById("resposta").textContent = "";
-
 }
 
-// Mostrar histórico
+// MOSTRAR HISTÓRICO
 function mostrarHistorico(){
 
  const lista = document.getElementById("listaHistorico");
-
  lista.innerHTML = "";
 
  if(historico.length === 0){
@@ -298,11 +399,10 @@ function mostrarHistorico(){
   caixa.appendChild(excluir);
 
   lista.appendChild(caixa);
-
  });
 }
 
-// Limpar histórico
+// LIMPAR HISTÓRICO
 function limparHistorico(){
 
  if(!historico.length){
@@ -313,14 +413,14 @@ function limparHistorico(){
  if(confirm("Deseja apagar todas as conversas salvas?")){
 
   historico = [];
-
   salvarHistorico();
   mostrarHistorico();
  }
 }
 
-// Mostrar histórico ao abrir o aplicativo
+// CARREGAR DADOS AO ABRIR
 mostrarHistorico();
+mostrarMemorias();
 
 </script>
 
