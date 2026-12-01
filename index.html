@@ -1,153 +1,357 @@
-<!DOCTYPE html>  <html lang="pt-BR">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">  
-<meta name="theme-color" content="#090704">  
-<title>inteligencIA</title>  
-<style>  
-:root{--gold:#f4c65e;--gold2:#ffdf91;--deep:#090704;--panel:#15110a;--line:#9c7027}  
-*{box-sizing:border-box}  
-html{scroll-behavior:smooth}  
-body{margin:0;background:radial-gradient(ellipse at 50% 20%,#241704 0%,#0b0905 48%,#050505 100%);color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden}  
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#ffd36a 1px,transparent 1px);background-size:47px 47px;mask-image:linear-gradient(to bottom,black,transparent 80%)}  
-header{height:68px;padding:0 18px;border-bottom:1px solid #9c702766;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:20;background:#090704eF;backdrop-filter:blur(12px)}  
-.logo{font-size:24px;font-weight:800;letter-spacing:.4px;color:var(--gold);text-shadow:0 0 16px #f5bb4b77}.logo span{color:#fff}  
-main{width:min(680px,100%);margin:auto;padding:22px 18px 42px;position:relative;z-index:1}  
-.hero{text-align:center;padding:12px 4px 18px;position:relative}  
-.brain-wrap{width:min(290px,78vw);height:220px;margin:0 auto 2px;position:relative;filter:drop-shadow(0 0 18px #f5b83b55)}  
-.brain-wrap:after{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:linear-gradient(110deg,transparent 35%,#fff3b2aa 49%,#ffbd38 52%,transparent 65%);mix-blend-mode:screen;filter:blur(9px);transform:translateX(-120%) rotate(-12deg);animation:brainSweep 4.3s ease-in-out infinite;pointer-events:none}  
-@keyframes brainSweep{0%,18%{transform:translateX(-120%) rotate(-12deg);opacity:0}30%{opacity:.9}60%,100%{transform:translateX(120%) rotate(-12deg);opacity:0}}  
-.brain-svg{width:100%;height:100%;overflow:visible}  
-.brain-glow{animation:pulse 3s ease-in-out infinite;transform-origin:center}  
-@keyframes pulse{0%,100%{filter:drop-shadow(0 0 4px #e99c22)}50%{filter:drop-shadow(0 0 15px #ffcf61)}}  
-.orbit{fill:none;stroke:#ffc34f;stroke-width:1.6;opacity:.65;stroke-dasharray:8 7;animation:orbit 13s linear infinite;transform-origin:center}  
-@keyframes orbit{to{transform:rotate(360deg)}}  
-h1{margin:0;color:#f6ce79;font-family:Georgia,serif;font-size:clamp(38px,9vw,55px);letter-spacing:.3px;text-shadow:0 0 20px #f4b94266}  
-.sub{color:#d6c7a7;line-height:1.55;margin:10px auto 0;max-width:490px;font-size:15px}  
-.section-title{font-size:18px;margin:0 0 14px;color:#f5d48d}  
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}  
-.tool{min-height:112px;position:relative;overflow:hidden;text-align:left;display:flex;align-items:center;gap:12px;padding:17px 14px;border-radius:17px;border:1px solid #b6812e;background:linear-gradient(145deg,#241908,#100d08 70%);color:#fff;box-shadow:inset 0 0 18px #d99a2610,0 5px 18px #0008;cursor:pointer;transition:transform .2s,border-color .2s}  
-.tool:before,.shine:before{content:"";position:absolute;inset:-60% -80%;background:linear-gradient(110deg,transparent 43%,#fff2b2 48%,#ffca54 50%,#fff6d5 52%,transparent 58%);transform:translateX(-65%) rotate(8deg);animation:cardSweep 4.8s ease-in-out infinite;pointer-events:none;opacity:.8}  
-.tool:nth-child(2):before{animation-delay:1s}.tool:nth-child(3):before{animation-delay:2s}.tool:nth-child(4):before{animation-delay:3s}  
-@keyframes cardSweep{0%,20%{transform:translateX(-75%) rotate(8deg);opacity:0}38%{opacity:.75}62%,100%{transform:translateX(75%) rotate(8deg);opacity:0}}  
-.tool:active{transform:scale(.97);border-color:#ffe39a}  
-.tool-icon{font-size:31px;flex:0 0 38px;filter:drop-shadow(0 0 7px #f6b83d);position:relative;z-index:1}  
-.tool strong{display:block;font-size:16px;color:#ffe2a0;margin-bottom:5px;position:relative;z-index:1}.tool small{font-size:12px;color:#cdbb98;line-height:1.3;position:relative;z-index:1}  
-.card{background:linear-gradient(145deg,#171209,#0c0a07);border:1px solid #986b29;border-radius:17px;padding:18px;margin-top:18px;box-shadow:0 8px 25px #0007,inset 0 0 18px #d69a2310;position:relative;overflow:hidden}  
-.card h2{font-size:19px;color:#f5d48d;margin:0 0 10px}  
-textarea{width:100%;min-height:100px;background:#080704;color:white;border:1px solid #a77b31;border-radius:12px;padding:14px;font-size:16px;resize:vertical;outline:none}textarea:focus{border-color:#ffdb83;box-shadow:0 0 0 2px #ffca5230}  
-button{background:linear-gradient(120deg,#b77c20,#f5d17c,#d69b35);color:#171006;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;cursor:pointer;transition:filter .2s,transform .2s;box-shadow:0 3px 12px #d79d3022}button:active{transform:scale(.97)}button:hover{filter:brightness(1.1)}  
-.secondary{background:#282012;color:#f6d58d;border:1px solid #98702e;box-shadow:none}.danger{background:#59251d;color:#fff;box-shadow:none}  
-#resposta{white-space:pre-wrap;color:#eee;line-height:1.6;margin-bottom:0}  
-.history-item,.memory-item{background:#0b0906;border:1px solid #6f5124;border-radius:11px;padding:12px;margin-top:11px;overflow-wrap:anywhere}.history-item p,.memory-item p{color:#eee;white-space:pre-wrap;margin:7px 0}.history-item small,.memory-item small{color:#b8a47f}  
-footer{text-align:center;color:#887a61;padding:24px 12px 35px;font-size:12px}  
-/* Painel lateral do histórico */  
-.scrim{position:fixed;inset:0;background:#0009;z-index:39;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}  
-.drawer{position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(84vw,340px);padding:20px 16px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#191207,#090806 75%);border-right:1px solid #bd8b39;box-shadow:12px 0 35px #000b;transform:translateX(-105%);transition:transform .22s ease;overflow-y:auto;overscroll-behavior:contain}  
-body.history-open .drawer{transform:translateX(0)}body.history-open .scrim{opacity:1;visibility:visible}  
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.drawer-head h2{color:#f5d48d;margin:0;font-size:22px}.close-btn{font-size:25px;padding:4px 11px;background:transparent;color:#f5d48d;border:1px solid #755321;box-shadow:none}  
-.drawer .new-chat{width:100%;margin:0 0 14px}.drawer-hint{font-size:12px;color:#a99878;margin:0 0 12px}.drawer .history-item{background:#0b0906}.drawer .history-item button{padding:8px 10px;font-size:12px;margin:6px 4px 0 0}  
-/* A pequena faixa sensível reconhece o gesto junto à borda esquerda */  
-#edge{position:fixed;left:0;top:0;bottom:0;width:30px;z-index:30;touch-action:pan-y}  
-@media(min-width:700px){#edge{width:24px}.drawer{width:340px}}  
-@media(max-width:390px){main{padding-left:13px;padding-right:13px}.tool{padding:14px 10px;gap:8px}.tool-icon{font-size:27px;flex-basis:32px}.tool strong{font-size:15px}}  
-</style>  
-</head>  
-<body>  
-<header><div class="logo">inteligenc<span>IA</span></div></header>  
-<div id="edge" aria-hidden="true"></div>  
-<div class="scrim" id="scrim" onclick="fecharHistorico()"></div>  
-<aside class="drawer" id="drawer" aria-label="Histórico de conversas" aria-hidden="true">  
- <div class="drawer-head"><h2>✦ Histórico</h2><button class="close-btn" onclick="fecharHistorico()" aria-label="Fechar histórico">×</button></div>  
- <button class="new-chat" onclick="novaConversa();fecharHistorico()">＋ Nova conversa</button>  
- <p class="drawer-hint">Suas conversas salvas neste aparelho</p>  
- <div id="listaHistorico"></div>  
- <button class="danger" style="width:100%;margin-top:18px" onclick="limparHistorico()">Limpar histórico</button>  
-</aside>  
-<main>  
- <section class="hero">  
-  <div class="brain-wrap" aria-label="Cérebro dourado ilustrado de perfil">  
-   <svg class="brain-svg brain-glow" viewBox="0 0 320 235" role="img" aria-hidden="true">  
-    <defs>  
-     <linearGradient id="goldBrain" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff0ae"/><stop offset=".28" stop-color="#ffcf61"/><stop offset=".62" stop-color="#d88a19"/><stop offset="1" stop-color="#75400c"/></linearGradient>  
-     <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2bc"/><stop offset=".5" stop-color="#f8b83e"/><stop offset="1" stop-color="#9b570e"/></linearGradient>  
-     <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>  
-     <clipPath id="brainClip"><path d="M65 132 C42 116 48 83 72 70 C75 42 105 29 128 43 C146 18 183 25 195 45 C224 31 251 51 248 76 C276 89 276 124 253 139 C257 165 232 181 210 171 C195 195 164 190 151 176 C128 195 97 180 96 158 C78 160 64 149 65 132Z"/></clipPath>  
-    </defs>  
-    <ellipse class="orbit" cx="158" cy="116" rx="145" ry="58" transform="rotate(-14 158 116)"/>  
-    <path d="M65 132 C42 116 48 83 72 70 C75 42 105 29 128 43 C146 18 183 25 195 45 C224 31 251 51 248 76 C276 89 276 124 253 139 C257 165 232 181 210 171 C195 195 164 190 151 176 C128 195 97 180 96 158 C78 160 64 149 65 132Z" fill="url(#goldBrain)" stroke="#ffe29a" stroke-width="3" filter="url(#glow)"/>  
-    <g clip-path="url(#brainClip)" fill="none" stroke="url(#goldLine)" stroke-width="7" stroke-linecap="round">  
-     <path d="M72 82 Q88 55 108 77 T145 67 Q163 42 180 68 T216 66 Q241 59 251 87"/>  
-     <path d="M55 111 Q79 91 95 111 T127 105 Q146 83 164 105 T200 101 Q225 82 263 111"/>  
-     <path d="M59 137 Q83 117 102 139 T137 132 Q157 111 174 136 T211 129 Q235 113 263 140"/>  
-     <path d="M80 160 Q99 140 117 161 T151 154 Q171 135 188 158 T222 153 Q242 141 256 158"/>  
-     <path d="M105 49 Q92 70 111 89 T109 119 Q95 139 117 158"/>  
-     <path d="M151 31 Q137 54 155 73 T151 105 Q137 124 158 143 T151 181"/>  
-     <path d="M198 43 Q181 63 201 83 T195 116 Q181 135 203 153"/>  
-     <path d="M235 70 Q218 88 238 105 T232 139"/>  
-    </g>  
-    <path d="M179 174 Q189 184 188 198 Q186 211 174 222 Q166 227 163 217 Q170 204 164 192" fill="url(#goldBrain)" stroke="#f8c65c" stroke-width="3"/>  
-    <path d="M188 182 Q205 174 220 184 Q234 195 224 207 Q213 218 195 207" fill="none" stroke="#ffe5a0" stroke-width="3" stroke-linecap="round"/>  
-    <path d="M195 185 Q207 191 215 202 M187 193 Q199 199 205 211 M204 181 Q218 189 224 198" fill="none" stroke="#a45b12" stroke-width="2.5" stroke-linecap="round"/>  
-    <circle cx="72" cy="70" r="3" fill="#fff1b6"/><circle cx="248" cy="76" r="3" fill="#fff1b6"/><circle cx="253" cy="139" r="3" fill="#fff1b6"/>  
-   </svg>  
-  </div>  
-  <h1>Inteligência</h1>  
-  <p class="sub">Grandes ideias começam com uma pergunta.<br>Explore, aprenda, imagine e crie!</p>  
- </section>  
- <section class="tools" aria-label="Ferramentas">  
-  <button class="tool" onclick="ferramenta('Estudos')"><span class="tool-icon">📚</span><span><strong>Estudos</strong><small>Aprenda e tire dúvidas</small></span></button>  
-  <button class="tool" onclick="ferramenta('Criar textos')"><span class="tool-icon">✍️</span><span><strong>Textos</strong><small>Crie textos e mensagens</small></span></button>  
-  <button class="tool" onclick="ferramenta('Ideias')"><span class="tool-icon">💡</span><span><strong>Ideias</strong><small>Explore novas possibilidades</small></span></button>  
-  <button class="tool" onclick="ferramenta('Resumos')"><span class="tool-icon">📖</span><span><strong>Resumos</strong><small>Resuma conteúdos</small></span></button>  
- </section>  
- <section class="card">  
-  <h2>✦ Assistente inteligente</h2>  
-  <p class="sub" style="margin:0 0 13px">O que você gostaria de criar hoje?</p>  
-  <textarea id="pergunta" placeholder="Pergunte alguma coisa..."></textarea>  
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">  
-   <button onclick="responder()">Enviar pergunta</button>  
-   <button class="secondary" onclick="novaConversa()">＋ Nova conversa</button>  
-  </div>  
-  <p id="resposta"></p>  
- </section>  
- <section class="card">  
-  <h2>🧠 Memória inteligente</h2>  
-  <p class="sub" style="margin:0 0 13px">Salve informações que deseja manter para suas próximas conversas.</p>  
-  <textarea id="memoria" placeholder="O que você gostaria que o inteligencIA lembrasse?"></textarea>  
-  <button style="margin-top:12px" onclick="salvarMemoria()">Salvar memória</button>  
-  <div id="listaMemoria"></div>  
- </section>  
-</main>  
-<footer>inteligencIA © 2026 — Sua criatividade sem limites.</footer>  
-<script>  
-// Mantidos os mesmos nomes de armazenamento e o formato dos registros antigos.  
-let historico=[];  
-try{historico=JSON.parse(localStorage.getItem("historicoIA")||"[]");if(!Array.isArray(historico))historico=[]}catch(e){historico=[]}  
-function salvarHistorico(){localStorage.setItem("historicoIA",JSON.stringify(historico))}  
-let memorias=[];  
-try{memorias=JSON.parse(localStorage.getItem("memoriasIA")||"[]");if(!Array.isArray(memorias))memorias=[]}catch(e){memorias=[]}  
-function salvarMemoria(){const campo=document.getElementById("memoria"),texto=campo.value.trim();if(!texto){alert("Digite uma informação para salvar!");return}memorias.unshift({id:Date.now(),texto:texto,data:new Date().toLocaleString("pt-BR")});localStorage.setItem("memoriasIA",JSON.stringify(memorias));campo.value="";mostrarMemorias();alert("Memória salva com sucesso!")}  
-function mostrarMemorias(){const lista=document.getElementById("listaMemoria");lista.innerHTML="";if(!memorias.length){lista.textContent="Nenhuma memória salva ainda.";return}memorias.forEach(item=>{const caixa=document.createElement("div");caixa.className="memory-item";const texto=document.createElement("p");texto.textContent=item.texto;const data=document.createElement("small");data.textContent=item.data;const excluir=document.createElement("button");excluir.textContent="Excluir";excluir.className="danger";excluir.onclick=()=>{memorias=memorias.filter(m=>m.id!==item.id);localStorage.setItem("memoriasIA",JSON.stringify(memorias));mostrarMemorias()};caixa.append(texto,data,document.createElement("br"),excluir);lista.appendChild(caixa)})}  
-function responder(){const pergunta=document.getElementById("pergunta").value.trim();if(!pergunta){alert("Digite uma pergunta primeiro!");return}const resposta="Sua pergunta foi recebida! Para gerar respostas inteligentes de verdade, precisamos conectar uma API de inteligência artificial.";document.getElementById("resposta").textContent=resposta;historico.unshift({id:Date.now(),mensagem:pergunta,resposta:resposta,data:new Date().toLocaleString("pt-BR")});salvarHistorico();mostrarHistorico()}  
-function ferramenta(nome){document.getElementById("pergunta").value="Quero ajuda com: "+nome;document.getElementById("pergunta").focus();document.querySelector(".card").scrollIntoView({behavior:"smooth",block:"center"})}  
-function novaConversa(){document.getElementById("pergunta").value="";document.getElementById("resposta").textContent="";document.getElementById("pergunta").focus()}  
-function mostrarHistorico(){const lista=document.getElementById("listaHistorico");lista.innerHTML="";if(!historico.length){lista.textContent="Nenhuma conversa salva ainda.";return}historico.forEach(item=>{const caixa=document.createElement("div");caixa.className="history-item";const pergunta=document.createElement("p");pergunta.textContent="Pergunta: "+(item.mensagem||"");const data=document.createElement("small");data.textContent=item.data||"";const abrir=document.createElement("button");abrir.textContent="Abrir conversa";abrir.onclick=()=>{document.getElementById("pergunta").value=item.mensagem||"";document.getElementById("resposta").textContent=item.resposta||"";fecharHistorico();window.scrollTo({top:0,behavior:"smooth"})};const excluir=document.createElement("button");excluir.textContent="Excluir";excluir.className="danger";excluir.onclick=()=>{historico=historico.filter(c=>c.id!==item.id);salvarHistorico();mostrarHistorico()};caixa.append(pergunta,data,document.createElement("br"),abrir,excluir);lista.appendChild(caixa)})}  
-function limparHistorico(){if(!historico.length){alert("O histórico já está vazio.");return}if(confirm("Deseja apagar todas as conversas salvas?")){historico=[];salvarHistorico();mostrarHistorico()}}  
-function abrirHistorico(){document.body.classList.add("history-open");document.getElementById("drawer").setAttribute("aria-hidden","false")}  
-function fecharHistorico(){document.body.classList.remove("history-open");document.getElementById("drawer").setAttribute("aria-hidden","true")}  
-// Gesto curto e sensível: começa na borda esquerda e arrasta para a direita.  
-let touchStartX=0,touchStartY=0,touchStartTime=0,tracking=false;  
-const edge=document.getElementById("edge");  
-edge.addEventListener("touchstart",e=>{const t=e.changedTouches[0];touchStartX=t.clientX;touchStartY=t.clientY;touchStartTime=Date.now();tracking=true},{passive:true});  
-document.addEventListener("touchstart",e=>{if(document.body.classList.contains("history-open")){const t=e.changedTouches[0];touchStartX=t.clientX;touchStartY=t.clientY;touchStartTime=Date.now();tracking=true}},{passive:true});  
-document.addEventListener("touchend",e=>{if(!tracking)return;tracking=false;const t=e.changedTouches[0],dx=t.clientX-touchStartX,dy=t.clientY-touchStartY,dt=Date.now()-touchStartTime;if(Math.abs(dy)>Math.abs(dx)*1.25)return;if(dt>650)return;if(!document.body.classList.contains("history-open")&&touchStartX<42&&dx>14)abrirHistorico();else if(document.body.classList.contains("history-open")&&dx< -18)fecharHistorico()},{passive:true});  
-// Também permite testar com mouse em computador.  
-let mouseX=0,mouseY=0,mouseTracking=false;  
-document.addEventListener("mousedown",e=>{if(e.clientX<28||document.body.classList.contains("history-open")){mouseX=e.clientX;mouseY=e.clientY;mouseTracking=true}});  
-document.addEventListener("mouseup",e=>{if(!mouseTracking)return;mouseTracking=false;const dx=e.clientX-mouseX,dy=e.clientY-mouseY;if(Math.abs(dy)<Math.abs(dx)*1.2){if(!document.body.classList.contains("history-open")&&mouseX<28&&dx>14)abrirHistorico();else if(document.body.classList.contains("history-open")&&dx< -18)fecharHistorico()}});  
-document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharHistorico()});  
-mostrarHistorico();mostrarMemorias();  
-</script>  
-</body>  
-</html>  
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090704">
+<title>inteligencIA</title>
+<style>
+:root{
+  --bg:#090704;
+  --panel:#12100b;
+  --panel2:#19150d;
+  --gold:#d9ad4f;
+  --gold2:#f4d58a;
+  --gold3:#9d7027;
+  --text:#f7f1e4;
+  --muted:#a99e89;
+  --line:rgba(217,173,79,.28);
+  --drawer: min(84vw, 330px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body{min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+button,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100dvh;position:relative;overflow-x:hidden}
+.topbar{
+  height:68px;padding:0 20px;display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--line);background:rgba(9,7,4,.94);
+  position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)
+}
+.brand{font-size:24px;font-weight:800;letter-spacing:.2px;color:var(--gold2);text-shadow:0 1px 0 #684817,0 0 18px rgba(217,173,79,.15)}
+.brand span{color:#fff4dc}
+main{width:min(100%,760px);margin:0 auto;padding:30px 20px 170px}
+.welcome{text-align:center;padding:8px 0 10px}
+.brain-wrap{width:154px;height:142px;margin:0 auto 2px;position:relative;display:grid;place-items:center}
+.brain-wrap:before{
+  content:"";position:absolute;inset:17px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,177,79,.20),rgba(224,177,79,0) 68%);
+  filter:blur(9px);animation:glow 3.6s ease-in-out infinite
+}
+.brain-svg{width:128px;height:118px;position:relative;filter:drop-shadow(0 5px 3px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(215,166,64,.22))}
+.brain-label{font-size:16px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-weight:700;text-shadow:0 2px 2px #000}
+.welcome h1{font-size:clamp(25px,5vw,34px);margin:22px 0 9px;color:#f3d58e}
+.welcome p{max-width:520px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.65}
+.section-title{font-size:14px;letter-spacing:1.8px;text-transform:uppercase;color:#cbb47f;margin:28px 0 14px;text-align:center}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.topic{
+  min-height:86px;border:1px solid #98702e;border-radius:15px;
+  color:#f5dfa9;font-weight:700;font-size:15px;letter-spacing:.2px;
+  background:linear-gradient(145deg,#3a2b12 0%,#241a0b 42%,#120e08 100%);
+  box-shadow:inset 0 1px 1px rgba(255,235,177,.35),inset 0 -4px 7px rgba(0,0,0,.7),
+             0 5px 12px rgba(0,0,0,.55),0 0 0 1px rgba(244,213,138,.06);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform .16s ease,filter .16s ease,border-color .16s ease
+}
+.topic:active{transform:translateY(2px);filter:brightness(1.15)}
+.topic .ico{font-size:21px;filter:drop-shadow(0 2px 2px #000)}
+.topic:hover{border-color:#e3bd69;filter:brightness(1.08)}
+.chat-area{margin-top:28px}
+.message{max-width:90%;padding:13px 15px;border-radius:15px;margin:12px 0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{margin-left:auto;background:linear-gradient(145deg,#4a3615,#241a0b);border:1px solid #9b762f;color:#fff0c8}
+.message.assistant{margin-right:auto;background:#15120c;border:1px solid rgba(217,173,79,.24);color:#eee5d3}
+.message small{display:block;color:#b8a477;font-size:10px;margin-top:8px}
+.empty-note{text-align:center;color:#817764;font-size:12px;margin:24px 0}
+.composer{
+  position:fixed;z-index:6;left:50%;bottom:max(12px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);width:min(calc(100% - 24px),720px);
+  padding:10px;background:rgba(19,15,8,.97);border:1px solid #8f6929;border-radius:17px;
+  box-shadow:0 8px 30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,231,177,.12);
+  display:flex;align-items:flex-end;gap:9px;backdrop-filter:blur(14px)
+}
+.composer textarea{
+  flex:1;min-width:0;min-height:44px;max-height:130px;resize:none;
+  padding:12px 10px;border:0;outline:0;background:transparent;color:#fff2d4;
+  font-size:15px;line-height:1.4
+}
+.composer textarea::placeholder{color:#a99a7d}
+.send{
+  width:46px;height:44px;flex:0 0 46px;border:1px solid #f1d18a;border-radius:12px;
+  color:#211605;font-size:20px;font-weight:bold;
+  background:linear-gradient(145deg,#f5dc9b,#b98731);
+  box-shadow:inset 0 1px 1px #fff5d8,0 3px 8px #000
+}
+.send:active{transform:translateY(1px)}
+/* Painel lateral: abre com gesto da borda esquerda */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:19;opacity:0;visibility:hidden;transition:.22s}
+.drawer{
+  position:fixed;z-index:20;left:0;top:0;bottom:0;width:var(--drawer);
+  padding:calc(22px + env(safe-area-inset-top)) 16px 18px;
+  background:linear-gradient(160deg,#171208,#090704 72%);
+  border-right:1px solid #9b762f;box-shadow:12px 0 35px rgba(0,0,0,.65);
+  transform:translateX(-105%);transition:transform .25s ease;
+  display:flex;flex-direction:column;gap:14px
+}
+body.drawer-open .drawer{transform:translateX(0)}
+body.drawer-open .scrim{opacity:1;visibility:visible}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drawer-title{color:var(--gold2);font-size:19px;font-weight:800}
+.close-drawer{border:1px solid var(--line);background:#21190c;color:#f1d18a;border-radius:9px;width:38px;height:36px;font-size:20px}
+.new-chat{
+  width:100%;padding:13px;border-radius:11px;border:1px solid #b98c3d;
+  background:linear-gradient(145deg,#e8c779,#a97828);color:#211605;font-weight:800
+}
+.history-heading{color:#b9a77f;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin:8px 2px 0}
+.history-list{overflow-y:auto;min-height:0;flex:1}
+.history-item{
+  display:flex;align-items:center;gap:7px;margin:7px 0;padding:10px;
+  border:1px solid rgba(217,173,79,.18);border-radius:10px;background:#151108
+}
+.history-open{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:#eee1c4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px}
+.history-delete{border:0;background:transparent;color:#b99a5a;font-size:17px;padding:3px 5px}
+.drawer-foot{font-size:11px;color:#776b55;text-align:center;padding-top:8px;border-top:1px solid var(--line)}
+.edge-zone{position:fixed;z-index:10;left:0;top:0;bottom:0;width:18px;touch-action:pan-y}
+.toast{position:fixed;z-index:30;left:50%;bottom:100px;transform:translateX(-50%);background:#21190c;border:1px solid #9b762f;color:#f4d58a;padding:9px 13px;border-radius:10px;font-size:12px;display:none}
+.toast.show{display:block}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@media(min-width:650px){main{padding-top:38px}.topics{gap:16px}.topic{min-height:94px}}
+@media(max-width:380px){main{padding-left:15px;padding-right:15px}.topic{font-size:14px;min-height:78px}.welcome p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar"><div class="brand">inteligenc<span>IA</span></div></div>
+
+  <main id="mainContent">
+    <section class="welcome" id="welcome">
+      <div class="brain-wrap" aria-label="Cérebro dourado">
+        <!-- Ilustração vetorial dourada em relevo, sem arquivo externo -->
+        <svg class="brain-svg" viewBox="0 0 160 145" role="img" aria-label="Cérebro dourado com relevos">
+          <defs>
+            <linearGradient id="goldBrain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff0b7"/>
+              <stop offset=".24" stop-color="#e8c36d"/>
+              <stop offset=".55" stop-color="#a87325"/>
+              <stop offset=".78" stop-color="#f1d58c"/>
+              <stop offset="1" stop-color="#76501a"/>
+            </linearGradient>
+            <linearGradient id="brainShade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff1bd" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#5c3b12" stop-opacity=".9"/>
+            </linearGradient>
+          </defs>
+          <path d="M79 22C68 7 48 12 44 27 27 22 17 37 23 51 8 62 17 82 31 85 25 101 39 115 54 109 62 126 76 119 80 108 87 122 103 124 110 108 127 115 140 100 130 85 146 75 141 55 128 50 135 32 119 20 104 27 98 12 82 12 79 22Z" fill="url(#goldBrain)" stroke="#f5d991" stroke-width="2.5"/>
+          <path d="M79 23C76 40 82 49 78 64 75 79 83 92 80 108" fill="none" stroke="#674514" stroke-width="3" stroke-linecap="round"/>
+          <g fill="none" stroke="url(#brainShade)" stroke-width="4" stroke-linecap="round">
+            <path d="M43 31C31 37 35 49 47 51 57 53 56 65 46 69 36 73 39 84 50 86"/>
+            <path d="M60 20C51 29 57 39 67 42 76 45 72 56 63 60 54 64 57 76 68 78"/>
+            <path d="M31 58C43 56 49 62 47 72"/>
+            <path d="M53 91C61 86 69 92 67 103"/>
+            <path d="M103 29C115 32 117 43 107 49 98 54 101 64 112 67 123 70 119 83 108 86"/>
+            <path d="M91 20C101 28 96 39 88 43 80 48 85 58 95 61 105 65 101 77 91 80"/>
+            <path d="M127 56C116 55 111 62 114 72"/>
+            <path d="M105 94C97 87 88 93 91 104"/>
+          </g>
+          <path d="M34 42C40 30 49 27 58 31M99 31C110 25 121 32 123 42" fill="none" stroke="#fff0bd" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+          <path d="M52 116Q80 132 108 116" fill="none" stroke="#8a5d1d" stroke-width="3" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="brain-label">Inteligência</div>
+      <h1>Bem-vindo ao inteligencIA</h1>
+      <p>Grandes ideias começam com uma pergunta. Explore, aprenda, imagine e crie!</p>
+    </section>
+
+    <div class="section-title">Explore os tópicos</div>
+    <section class="topics" aria-label="Tópicos">
+      <button class="topic" type="button" data-topic="Estudos"><span class="ico">📚</span>Estudos</button>
+      <button class="topic" type="button" data-topic="Textos"><span class="ico">✍️</span>Textos</button>
+      <button class="topic" type="button" data-topic="Ideias"><span class="ico">💡</span>Ideias</button>
+      <button class="topic" type="button" data-topic="Resumos"><span class="ico">📖</span>Resumos</button>
+    </section>
+
+    <section class="chat-area" id="chatArea" aria-live="polite">
+      <div class="empty-note" id="emptyNote">Suas conversas aparecerão aqui.</div>
+    </section>
+  </main>
+
+  <form class="composer" id="composer">
+    <textarea id="question" rows="1" placeholder="Pergunte alguma coisa..." aria-label="Digite sua pergunta"></textarea>
+    <button class="send" type="submit" aria-label="Enviar pergunta">➤</button>
+  </form>
+
+  <div class="edge-zone" id="edgeZone" aria-hidden="true"></div>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Histórico de conversas">
+    <div class="drawer-head">
+      <div class="drawer-title">inteligencIA</div>
+      <button class="close-drawer" id="closeDrawer" type="button" aria-label="Fechar histórico">‹</button>
+    </div>
+    <button class="new-chat" id="newChat" type="button">＋ Nova conversa</button>
+    <div class="history-heading">Histórico</div>
+    <div class="history-list" id="historyList"></div>
+    <div class="drawer-foot">Suas conversas ficam salvas neste dispositivo.</div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'inteligencia_conversas_v1';
+  const question = document.getElementById('question');
+  const chatArea = document.getElementById('chatArea');
+  const historyList = document.getElementById('historyList');
+  const drawer = document.getElementById('drawer');
+  const toast = document.getElementById('toast');
+  let conversations = loadHistory();
+  let currentId = null;
+  let touchStartX = 0, touchStartY = 0, touchStartedAtEdge = false;
+
+  function loadHistory(){
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(data) ? data : [];
+    } catch(e) { return []; }
+  }
+  function persist(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations)); }
+    catch(e) { showToast('Não foi possível salvar neste dispositivo.'); }
+  }
+  function makeId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+  function openDrawer(){ document.body.classList.add('drawer-open'); }
+  function closeDrawer(){ document.body.classList.remove('drawer-open'); }
+  function activeConversation(){
+    return conversations.find(item => item.id === currentId);
+  }
+  function startConversation(){
+    currentId = makeId();
+    conversations.unshift({id:currentId,title:'Nova conversa',messages:[],updated:Date.now()});
+    persist();
+    renderHistory();
+    renderMessages();
+    closeDrawer();
+    question.focus();
+  }
+  function renderHistory(){
+    historyList.innerHTML = '';
+    if(!conversations.length){
+      const note = document.createElement('div');
+      note.className = 'empty-note';
+      note.textContent = 'Nenhuma conversa salva ainda.';
+      historyList.appendChild(note);
+      return;
+    }
+    conversations.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'history-item';
+      const open = document.createElement('button');
+      open.type = 'button'; open.className = 'history-open';
+      open.textContent = item.title || 'Conversa';
+      open.addEventListener('click', () => {
+        currentId = item.id; renderMessages(); closeDrawer();
+      });
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'history-delete';
+      del.textContent = '×'; del.setAttribute('aria-label','Excluir conversa');
+      del.addEventListener('click', () => {
+        conversations = conversations.filter(c => c.id !== item.id);
+        if(currentId === item.id) currentId = null;
+        persist(); renderHistory(); renderMessages();
+      });
+      row.append(open,del); historyList.appendChild(row);
+    });
+  }
+  function addMessage(kind,text){
+    const bubble = document.createElement('div');
+    bubble.className = 'message ' + kind;
+    bubble.textContent = text;
+    chatArea.appendChild(bubble);
+    return bubble;
+  }
+  function renderMessages(){
+    chatArea.innerHTML = '';
+    const conversation = activeConversation();
+    if(!conversation || !conversation.messages.length){
+      const note = document.createElement('div');
+      note.className = 'empty-note'; note.id = 'emptyNote';
+      note.textContent = 'Suas conversas aparecerão aqui.';
+      chatArea.appendChild(note); return;
+    }
+    conversation.messages.forEach(msg => {
+      addMessage(msg.role === 'user' ? 'user' : 'assistant',msg.text);
+    });
+  }
+  function demoReply(text){
+    const clean = text.trim();
+    return 'Recebi sua pergunta! O inteligencIA está com a interface pronta, mas ainda precisa ser conectado a um serviço de inteligência artificial para gerar respostas reais.\\n\\nSua mensagem ficou salva no histórico deste dispositivo.';
+  }
+  function sendMessage(text){
+    const value = (text || '').trim();
+    if(!value){ showToast('Digite uma pergunta primeiro.'); return; }
+    if(!currentId) {
+      currentId = makeId();
+      conversations.unshift({id:currentId,title:value.slice(0,34),messages:[],updated:Date.now()});
+    }
+    const conversation = activeConversation();
+    if(!conversation) return;
+    if(!conversation.messages.length) conversation.title = value.slice(0,34);
+    const reply = demoReply(value);
+    conversation.messages.push({role:'user',text:value},{role:'assistant',text:reply});
+    conversation.updated = Date.now();
+    conversations.sort((a,b) => b.updated-a.updated);
+    persist(); renderMessages(); renderHistory();
+    question.value = '';
+    question.style.height = '44px';
+    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  }
+  document.getElementById('composer').addEventListener('submit',event => {
+    event.preventDefault(); sendMessage(question.value);
+  });
+  question.addEventListener('input',() => {
+    question.style.height = '44px';
+    question.style.height = Math.min(question.scrollHeight,130) + 'px';
+  });
+  document.querySelectorAll('[data-topic]').forEach(button => {
+    button.addEventListener('click',() => {
+      question.value = 'Quero ajuda com: ' + button.dataset.topic + '. ';
+      question.focus();
+      question.setSelectionRange(question.value.length,question.value.length);
+    });
+  });
+  document.getElementById('newChat').addEventListener('click',startConversation);
+  document.getElementById('closeDrawer').addEventListener('click',closeDrawer);
+  document.getElementById('scrim').addEventListener('click',closeDrawer);
+
+  // Gesto: deslizar da borda esquerda para a direita abre; deslizar para a esquerda fecha.
+  document.addEventListener('touchstart',event => {
+    if(!event.touches.length) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+    touchStartedAtEdge = touchStartX <= 28;
+  },{passive:true});
+  document.addEventListener('touchend',event => {
+    if(!event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if(Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy)*1.25) return;
+    if(!document.body.classList.contains('drawer-open') && touchStartedAtEdge && dx > 0) openDrawer();
+    else if(document.body.classList.contains('drawer-open') && dx < 0) closeDrawer();
+  },{passive:true});
+  document.getElementById('edgeZone').addEventListener('click',openDrawer);
+  document.addEventListener('keydown',event => {
+    if(event.key === 'Escape') closeDrawer();
+    if((event.ctrlKey || event.metaKey) && event.key === 'Enter') sendMessage(question.value);
+  });
+  renderHistory();
+  renderMessages();
+})();
+</script>
+</body>
+</html
